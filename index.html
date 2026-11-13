@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bez · pracownia kwiatów</title>
+  <meta name="description" content="Bukiety z dostawą po Warszawie tego samego dnia. Gotowe kompozycje, własny bukiet i subskrypcja kwiatów.">
+  <meta name="theme-color" content="#f3eff7">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="ui.skip">Przejdź do treści</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <a class="logo" href="#top" aria-label="Bez">bez<span>.</span></a>
+
+      <nav class="nav" id="nav" aria-label="Menu">
+        <a href="#bukiety" data-i18n="nav.shop">Bukiety</a>
+        <a href="#wlasny" data-i18n="nav.builder">Własny bukiet</a>
+        <a href="#subskrypcja" data-i18n="nav.plans">Subskrypcja</a>
+        <a href="#dostawa" data-i18n="nav.delivery">Dostawa</a>
+      </nav>
+
+      <div class="topbar__tools">
+        <div class="langs" role="group" aria-label="Język / Language">
+          <button type="button" data-lang="pl">PL</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ru">RU</button>
+        </div>
+        <button class="cart-btn" id="cartBtn" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+          <span data-i18n="cart.open">Koszyk</span>
+          <b class="cart-btn__count" id="cartCount">0</b>
+        </button>
+        <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+          <span class="sr" data-i18n="ui.menu">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero__text">
+        <p class="pill" id="sameDay" aria-live="polite"></p>
+        <h1 class="hero__title" data-i18n-html="hero.title">Kwiaty<br>bez okazji.</h1>
+        <p class="hero__lead" data-i18n="hero.lead">Mała pracownia florystyczna na Mokotowie. Co rano wybieramy kwiaty na giełdzie, wiążemy je ręcznie i dowozimy po Warszawie jeszcze tego samego dnia.</p>
+        <div class="hero__actions">
+          <a class="btn btn--plum" href="#bukiety" data-i18n="hero.shop">Wybierz bukiet</a>
+          <a class="btn btn--line" href="#wlasny" data-i18n="hero.build">Złóż własny</a>
+        </div>
+        <ul class="hero__facts">
+          <li data-i18n="hero.fact1">Dostawa po Warszawie w 2 godziny</li>
+          <li data-i18n="hero.fact2">Kartka z Twoim tekstem gratis</li>
+          <li data-i18n="hero.fact3">Świeżość gwarantowana przez 7 dni</li>
+        </ul>
+      </div>
+
+      <figure class="hero__visual">
+        <div class="arch">
+          <img src="https://images.unsplash.com/photo-1776579347497-5d080d61c52e?w=1100&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1776579347497-5d080d61c52e?w=700&q=80&auto=format&fit=crop 700w, https://images.unsplash.com/photo-1776579347497-5d080d61c52e?w=1100&q=80&auto=format&fit=crop 1100w, https://images.unsplash.com/photo-1776579347497-5d080d61c52e?w=1600&q=80&auto=format&fit=crop 1600w" sizes="(max-width: 860px) 92vw, 44vw" alt="" fetchpriority="high">
+        </div>
+        <figcaption class="tag tag--hero">
+          <span class="tag__latin">Syringa vulgaris</span>
+          <span class="tag__name" data-i18n="hero.tag">bez lilak, nasz imiennik</span>
+          <span class="tag__meta" data-i18n="hero.tagMeta">kwitnie w maju, pachnie cały rok</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="bukiety">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 data-i18n="shop.title">Bukiety na dziś</h2>
+          <p data-i18n="shop.lead">Każdy bukiet ma trzy rozmiary. Na zdjęciu widzisz rozmiar M.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="chips" id="filters" role="group"></div>
+          <label class="sort">
+            <span data-i18n="shop.sort">Sortuj</span>
+            <select id="sort">
+              <option value="featured" data-i18n="shop.sortFeatured">Polecane</option>
+              <option value="asc" data-i18n="shop.sortAsc">Od najtańszych</option>
+              <option value="desc" data-i18n="shop.sortDesc">Od najdroższych</option>
+            </select>
+          </label>
+        </div>
+
+        <ul class="grid" id="catalog"></ul>
+      </div>
+    </section>
+
+    <section class="section section--plum" id="wlasny">
+      <div class="wrap builder">
+        <div class="builder__stage">
+          <div class="builder__head">
+            <h2 data-i18n="builder.title">Złóż własny bukiet</h2>
+            <p data-i18n="builder.lead">Dobierz kwiaty łodyga po łodydze. Podgląd z góry pokazuje, jak mniej więcej ułożymy bukiet.</p>
+          </div>
+          <div class="posy" id="posy" aria-hidden="true"></div>
+          <p class="posy__caption" id="posyCaption"></p>
+        </div>
+
+        <div class="builder__panel">
+          <ul class="stems" id="stems"></ul>
+
+          <fieldset class="wraps">
+            <legend data-i18n="builder.wrap">Opakowanie</legend>
+            <div class="wraps__list" id="wraps"></div>
+          </fieldset>
+
+          <div class="builder__total">
+            <div>
+              <span class="builder__label" data-i18n="builder.total">Razem</span>
+              <strong id="builderTotal">0 zł</strong>
+            </div>
+            <div class="builder__buttons">
+              <button class="btn btn--ghost-light" id="shuffle" type="button" data-i18n="builder.shuffle">Zaskocz mnie</button>
+              <button class="btn btn--pollen" id="builderAdd" type="button" data-i18n="builder.add">Dodaj do koszyka</button>
+            </div>
+          </div>
+          <p class="builder__hint" id="builderHint"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="subskrypcja">
+      <div class="wrap plans">
+        <figure class="plans__photo">
+          <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=900&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=600&q=80&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=900&q=80&auto=format&fit=crop 900w, https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=1300&q=80&auto=format&fit=crop 1300w" sizes="(max-width: 860px) 92vw, 38vw" alt="" loading="lazy">
+        </figure>
+        <div class="plans__body">
+          <div class="section__head">
+            <h2 data-i18n="plans.title">Kwiaty w subskrypcji</h2>
+            <p data-i18n="plans.lead">Sezonowy bukiet przywieziemy pod drzwi regularnie, w wybrany dzień tygodnia. Przerwę lub rezygnację ustawisz jedną wiadomością.</p>
+          </div>
+          <div class="plans__list" id="plans" role="radiogroup"></div>
+          <div class="plans__foot">
+            <label class="field field--inline">
+              <span data-i18n="plans.day">Dzień dostawy</span>
+              <select id="planDay"></select>
+            </label>
+            <button class="btn btn--plum" id="planAdd" type="button" data-i18n="plans.add">Zamów subskrypcję</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mist" id="dostawa">
+      <div class="wrap delivery">
+        <div class="delivery__check">
+          <h2 data-i18n="delivery.title">Dowieziemy?</h2>
+          <p data-i18n="delivery.lead">Wpisz kod pocztowy odbiorcy, a powiemy, ile kosztuje dostawa i kiedy możemy być na miejscu.</p>
+          <form class="zip" id="zipForm" novalidate>
+            <label class="sr" for="zipInput" data-i18n="delivery.zipLabel">Kod pocztowy</label>
+            <input id="zipInput" inputmode="numeric" autocomplete="postal-code" placeholder="02-500" maxlength="6">
+            <button class="btn btn--plum" type="submit" data-i18n="delivery.check">Sprawdź</button>
+          </form>
+          <p class="zip__result" id="zipResult" aria-live="polite"></p>
+        </div>
+
+        <div class="delivery__zones">
+          <table class="zones" id="zones"></table>
+          <p class="delivery__note" data-i18n="delivery.note">Zamówienia złożone do 14:00 dowozimy tego samego dnia. W niedziele i święta pracownia odpoczywa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pracownia">
+      <div class="wrap studio">
+        <div class="studio__photos">
+          <img class="studio__a" src="https://images.unsplash.com/photo-1642751652611-bb9a7cad58a3?w=800&q=80&auto=format&fit=crop" alt="" loading="lazy">
+          <img class="studio__b" src="https://images.unsplash.com/photo-1709294728779-6be509d45255?w=700&q=80&auto=format&fit=crop" alt="" loading="lazy">
+        </div>
+        <div class="studio__text">
+          <h2 data-i18n="studio.title">Pracownia</h2>
+          <p data-i18n="studio.p1">Wiążemy bukiety przy dużym stole w witrynie, więc możesz zajrzeć, jak powstaje Twój. Nie trzymamy kwiatów w lodówkach tygodniami: zamawiamy tyle, ile sprzedamy w dwa, trzy dni.</p>
+          <p data-i18n="studio.p2">Folia nie wychodzi z pracowni. Pakujemy w papier z recyklingu, a resztki łodyg trafiają do kompostu na działce.</p>
+          <dl class="studio__facts">
+            <div><dt data-i18n="studio.addressLabel">Adres</dt><dd data-i18n="studio.address">ul. Przykładowa 12, Warszawa</dd></div>
+            <div><dt data-i18n="studio.hoursLabel">Otwarte</dt><dd data-i18n="studio.hours">pon–pt 8–20, sob 9–16</dd></div>
+            <div><dt data-i18n="studio.phoneLabel">Telefon</dt><dd><a href="tel:+48220000000">+48 22 000 00 00</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mist" id="pielegnacja">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 data-i18n="care.title">Żeby postał dłużej</h2>
+          <p data-i18n="care.lead">Cztery rzeczy, które robimy z kwiatami w pracowni. W domu działają tak samo.</p>
+        </div>
+        <ul class="care" id="care"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap wrap--narrow">
+        <div class="section__head">
+          <h2 data-i18n="faq.title">Pytania</h2>
+        </div>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <a class="logo logo--light" href="#top" aria-label="Bez">bez<span>.</span></a>
+      <p data-i18n="footer.concept">Projekt koncepcyjny. Bez to fikcyjna kwiaciarnia, a zamówienia zapisują się wyłącznie w Twojej przeglądarce.</p>
+      <p class="footer__meta">
+        <span><span data-i18n="footer.made">Projekt i kod</span>: <a href="https://github.com/vadzim-dev">Vadzim</a></span>
+        <span><span data-i18n="footer.photos">Zdjęcia</span>: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
+      </p>
+    </div>
+  </footer>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer__backdrop" data-close></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <header class="drawer__head">
+        <h2 id="drawerTitle"></h2>
+        <button class="drawer__close" type="button" data-close>
+          <span class="sr" data-i18n="ui.close">Zamknij</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="drawer__body" id="drawerBody"></div>
+      <footer class="drawer__foot" id="drawerFoot"></footer>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
