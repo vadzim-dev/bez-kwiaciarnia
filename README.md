@@ -1,9 +1,18 @@
 # bez-kwiaciarnia
 
-Website for a made-up flower shop in Warsaw.
+Online shop for a made-up flower shop in Warsaw. [Open the site](https://vadzim-dev.github.io/bez-kwiaciarnia/)
 
-You can order a ready bouquet or put one together stem by stem and see a preview while you do it. Checkout knows the delivery zones and the 14:00 cutoff for same-day delivery. The cart and orders are kept in localStorage, so nothing is really sent or paid for. Available in Polish, English and Russian.
+## What it does
 
-Plain HTML, CSS and JavaScript. To run it, open `index.html` in a browser.
+- Bouquet builder: add flowers one by one and watch the preview, drawn in SVG
+- Checkout with delivery zones by postcode and time windows
+- Same-day delivery until 14:00 Warsaw time, no deliveries on Sunday
+- Polish, English and Russian
 
-Photos are from Unsplash.
+The cart and orders are kept in localStorage. There is no backend, so no order is really sent.
+
+Plain HTML, CSS and JavaScript. Photos are from Unsplash.
+
+## Run it
+
+No build step, just open `index.html` in a browser.
